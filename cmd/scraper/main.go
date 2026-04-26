@@ -7,9 +7,6 @@ import (
 
 	// blank imports trigger init() → plugin.Register()
 	_ "mediamonitor/internal/plugins/antara"
-	_ "mediamonitor/internal/plugins/detik"  // registers detiknews, detikfinance, etc.
-	_ "mediamonitor/internal/plugins/kompas"
-	_ "mediamonitor/internal/plugins/tempo"
 	// _ "mediamonitor/internal/plugins/<name>" — add plugins here
 )
 
