@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"mediamonitor/internal/core"
-	"mediamonitor/internal/plugin"
+	"argus/internal/core"
+	"argus/internal/plugin"
 
 	"github.com/mmcdole/gofeed"
 )

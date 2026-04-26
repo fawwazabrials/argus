@@ -1,8 +1,8 @@
 package core
 
 import (
-	"mediamonitor/internal/plugin"
-	"mediamonitor/internal/storage"
+	"argus/internal/plugin"
+	"argus/internal/storage"
 
 	"github.com/robfig/cron/v3"
 )

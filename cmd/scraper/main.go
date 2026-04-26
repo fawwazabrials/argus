@@ -1,13 +1,13 @@
 package main
 
 import (
-	"mediamonitor/internal/core"
-	"mediamonitor/internal/plugin"
-	"mediamonitor/internal/storage"
+	"argus/internal/core"
+	"argus/internal/plugin"
+	"argus/internal/storage"
 
 	// blank imports trigger init() → plugin.Register()
-	_ "mediamonitor/internal/plugins/antara"
-	// _ "mediamonitor/internal/plugins/<name>" — add plugins here
+	_ "argus/internal/plugins/antaranews"
+	// _ "argus/internal/plugins/<name>" — add plugins here
 )
 
 func main() {

@@ -3,7 +3,7 @@ package core
 import (
 	"context"
 
-	"mediamonitor/internal/plugin"
+	"argus/internal/plugin"
 )
 
 // run executes the post-scrape pipeline for a single plugin:
