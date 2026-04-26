@@ -11,4 +11,3 @@ CREATE TABLE scrape_logs (
     error_msg      TEXT
 );
 
-CREATE INDEX idx_scrape_logs_source ON scrape_logs(source, started_at DESC);

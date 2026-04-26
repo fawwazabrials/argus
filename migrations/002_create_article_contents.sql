@@ -17,9 +17,6 @@ CREATE TABLE article_contents (
     search_vector TSVECTOR
 );
 
-CREATE UNIQUE INDEX idx_article_contents_article_id ON article_contents(article_id);
-CREATE INDEX        idx_article_contents_fetched_at ON article_contents(fetched_at DESC);
-CREATE INDEX        idx_article_contents_fts        ON article_contents USING GIN(search_vector);
 
 CREATE OR REPLACE FUNCTION update_search_vector() RETURNS trigger AS $$
 BEGIN
