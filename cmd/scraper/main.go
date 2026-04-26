@@ -1,23 +1,40 @@
 package main
 
 import (
+	"log"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"argus/internal/config"
 	"argus/internal/core"
 	"argus/internal/plugin"
 	"argus/internal/storage"
 
-	// blank imports trigger init() → plugin.Register()
 	_ "argus/internal/plugins/antaranews"
 	// _ "argus/internal/plugins/<name>" — add plugins here
 )
 
 func main() {
-	// TODO: load config from config/config.yaml
-	// TODO: initialize storage from config
-	var repo storage.Repository // placeholder
-	_ = repo
+	cfg, err := config.Load("config/config.yaml")
+	if err != nil {
+		log.Fatalf("loading config: %v", err)
+	}
 
-	pool := core.NewPool(20, 5)
+	repo, err := storage.NewPostgres(cfg.Postgres.DSN)
+	if err != nil {
+		log.Fatalf("connecting to postgres: %v", err)
+	}
+	log.Println("connected to postgres")
+
+	pool := core.NewPool(cfg.WorkerPool.General, cfg.WorkerPool.Browser)
+
 	core.Start(plugin.All(), pool, repo)
+	log.Println("scheduler started")
 
-	select {} // block forever; cron runs in background goroutines
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+
+	log.Println("shutting down")
 }

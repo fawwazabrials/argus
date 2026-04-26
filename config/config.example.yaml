@@ -1,13 +1,11 @@
-# config/config.yaml
-
 postgres:
   dsn: "postgres://postgres:password@localhost:5432/argus_dev?sslmode=disable"
   dsn_test: "postgres://postgres:password@localhost:5432/argus_test?sslmode=disable"
 
-# redis:
-#   addr: "localhost:6379"
-#   fetch_queue: "mediamonitor:fetch_queue" # consumed by fetcher
-#   # ai_queue: "mediamonitor:ai_queue"       # uncomment when stage 3 is added
+redis:
+  addr: "localhost:6379"
+  fetch_queue: "mediamonitor:fetch_queue" # consumed by fetcher
+  # ai_queue: "mediamonitor:ai_queue"       # uncomment when stage 3 is added
 
 worker_pool:
   general: 20
