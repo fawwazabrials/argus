@@ -12,6 +12,7 @@ import (
 	"argus/internal/storage"
 
 	_ "argus/internal/plugins/antaranews"
+	_ "argus/internal/plugins/tempo"
 	// _ "argus/internal/plugins/<name>" — add plugins here
 )
 
