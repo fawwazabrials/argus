@@ -36,8 +36,8 @@ func TestName(t *testing.T) {
 
 func TestSchedule(t *testing.T) {
 	a := AntaraNews{FeedURL: fakeServerURL}
-	if a.Schedule() != "*/10 * * * *" {
-		t.Errorf("expected '*/10 * * * *' got %s", a.Schedule())
+	if a.Schedule() != "*/30 * * * *" {
+		t.Errorf("expected '*/30 * * * *' got %s", a.Schedule())
 	}
 }
 

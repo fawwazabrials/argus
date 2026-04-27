@@ -24,7 +24,7 @@ type AntaraNews struct {
 
 func (a *AntaraNews) Name() string { return "antaranews" }
 
-func (a *AntaraNews) Schedule() string { return "*/10 * * * *" }
+func (a *AntaraNews) Schedule() string { return "*/30 * * * *" }
 
 func (a *AntaraNews) fetchFeed(ctx context.Context) (*gofeed.Feed, error) {
 	return core.FeedParser.ParseURLWithContext(a.FeedURL, ctx)
