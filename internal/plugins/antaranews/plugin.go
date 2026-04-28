@@ -2,12 +2,9 @@ package antaranews
 
 import (
 	"context"
-	"time"
 
-	"argus/internal/core"
 	"argus/internal/plugin"
-
-	"github.com/mmcdole/gofeed"
+	"argus/internal/plugin/rss"
 )
 
 func init() {
@@ -26,32 +23,13 @@ func (a *AntaraNews) Name() string { return "antaranews" }
 
 func (a *AntaraNews) Schedule() string { return "*/30 * * * *" }
 
-func (a *AntaraNews) fetchFeed(ctx context.Context) (*gofeed.Feed, error) {
-	return core.FeedParser.ParseURLWithContext(a.FeedURL, ctx)
-}
-
-func (a *AntaraNews) parseFeed(feed *gofeed.Feed) []plugin.Article {
-	articles := make([]plugin.Article, 0, len(feed.Items))
-	for _, item := range feed.Items {
-		var publishedAt time.Time
-		if item.PublishedParsed != nil {
-			publishedAt = *item.PublishedParsed
-		}
-		articles = append(articles, plugin.Article{
-			URL:         item.Link,
-			Title:       item.Title,
-			PublishedAt: publishedAt,
-		})
-	}
-	return articles
-}
-
 func (a *AntaraNews) Scrape(ctx context.Context) ([]plugin.Article, error) {
-	feed, err := a.fetchFeed(ctx)
+	scraper := rss.RSSScraper{FeedURL: a.FeedURL}
+	feed, err := scraper.Fetch(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return a.parseFeed(feed), nil
+	return scraper.Parse(feed), nil
 }
 
 func (a *AntaraNews) FetchContent(ctx context.Context, url string) (string, error) {
