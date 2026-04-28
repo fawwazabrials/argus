@@ -12,6 +12,9 @@ import (
 	"argus/internal/storage"
 
 	_ "argus/internal/plugins/antaranews"
+	_ "argus/internal/plugins/kompascom"
+	_ "argus/internal/plugins/liputan6"
+	_ "argus/internal/plugins/republikacom"
 	_ "argus/internal/plugins/tempo"
 	// _ "argus/internal/plugins/<name>" — add plugins here
 )
